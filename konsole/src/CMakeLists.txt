@@ -42,7 +42,7 @@ kde2_kinit_executable(konsole2
     SOURCES
         TEPty.C BlockArray.C main.C konsole.C schema.C session.C TEWidget.C TEmuVt102.C
         TEScreen.C TEmulation.C TEHistory.C keytrans.C
-        ${libkonsolepart_MOC}
+        ${libkonsole_MOC}
         ${konsole_MOC}
     INCLUDE_DIRECTORIES
         ${CMAKE_CURRENT_SOURCE_DIR}/../include
