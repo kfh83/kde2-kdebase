@@ -34,6 +34,7 @@ KSMShutdownFeedback::KSMShutdownFeedback()
     setBackgroundMode( QWidget::NoBackground );
     setGeometry( QApplication::desktop()->geometry() );
     showFullScreen();
+    KWin::setState( winId(), NET::Fullscreen );
     KWin::setState( winId(), NET::StaysOnTop );
     KWin::setOnAllDesktops( winId(), TRUE );
 

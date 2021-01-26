@@ -2458,6 +2458,7 @@ void KonqMainWindow::slotToggleFullScreen()
     // Preserve caption, reparent calls setCaption (!)
     QString m_oldTitle = m_currentView ? m_currentView->caption() : QString::null;
     showFullScreen();
+    KWin::setState(winId(), NET::Fullscreen);
     if (!m_oldTitle.isEmpty())
       setCaption( m_oldTitle );
 
@@ -2484,6 +2485,7 @@ void KonqMainWindow::slotToggleFullScreen()
 
     QString m_oldTitle = m_currentView ? m_currentView->caption() : QString::null;
     showNormal();  // (calls setCaption, i.e. the one in this class!)
+    KWin::clearState(winId(), NET::Fullscreen);
     if (!m_oldTitle.isEmpty())
       setCaption( m_oldTitle );
 
