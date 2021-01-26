@@ -105,6 +105,7 @@ Time to start a requirement list.
 #include <kdebug.h>
 #include <kapp.h>
 #include <kipc.h>
+#include <kwin.h>
 
 #include <qfontmetrics.h>
 
@@ -1119,6 +1120,7 @@ void Konsole::showFullScreen()
 
     if ( topData()->fullscreen ) {
 //        KONSOLEDEBUG << "TopData Fullscreen" << endl;
+        KWin::clearState(winId(), NET::Fullscreen);
         show();
         raise();
         return;
@@ -1130,6 +1132,7 @@ void Konsole::showFullScreen()
 //    KONSOLEDEBUG << "Passed all if's" << endl;
     reparent( 0, WType_TopLevel | WStyle_Customize | WStyle_NoBorderEx, // | WStyle_StaysOnTop,
               QPoint(0,0) );
+    KWin::setState(winId(), NET::Fullscreen);
     topData()->fullscreen = 1;
     resize( qApp->desktop()->size() );
     raise();
