@@ -76,6 +76,8 @@ find_package(artskde REQUIRED)
 find_package(LAME)
 find_package(OggVorbis)
 
+find_package(OpenGL COMPONENTS OpenGL)
+
 include(kde2_configure)
 create_kde2_config_header()
 

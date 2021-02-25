@@ -10,6 +10,8 @@
 #include <qlist.h>
 #include <qdialog.h>
 #include <qlineedit.h>
+#include <qslider.h>
+#include <qlabel.h>
 #include "saver.h"
 
 class kBoubouleSaver : public kScreenSaver

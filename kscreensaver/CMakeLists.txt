@@ -1,6 +1,7 @@
 add_subdirectory(kdesavers)
 add_subdirectory(kxsconfig)
 add_subdirectory(kpartsaver)
+add_subdirectory(xsavers)
 
 add_executable(krandom.kss random.cpp)
 target_link_libraries(krandom.kss kde2::kdeui)
