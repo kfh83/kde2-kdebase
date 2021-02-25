@@ -33,6 +33,14 @@ install(FILES
     DESTINATION "${KDE2_APPSDIR}/System/ScreenSavers"
 )
 
+install(TARGETS
+    kswarm.kss
+    krock.kss
+    kslidescreen.kss
+    kpyro.kss
+    kbouboule.kss
+)
+
 if (OPENGL_FOUND)
     qt2_wrap_cpp(kmorph3d_MOC SOURCES morph3d.h)
     add_executable(kmorph3d.kss morph3d.cpp ${kmorph3d_MOC})
@@ -45,6 +53,12 @@ if (OPENGL_FOUND)
     qt2_wrap_cpp(kspace_MOC SOURCES space.h)
     add_executable(kspace.kss space.cpp ${kspace_MOC})
     target_link_libraries(kspace.kss kxsavers_base OpenGL::GL OpenGL::GLU)
+
+    install(TARGETS
+        kmorph3d.kss
+        kpipes.kss
+        kspace.kss
+    )
 
     install(FILES
         KMorph3D.desktop
