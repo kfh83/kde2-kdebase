@@ -482,6 +482,7 @@ void MANProtocol::checkManPaths()
                     "/usr/X11R6/man/",
                     "/usr/man/",
                     "/usr/local/man/",
+                    "/usr/local/share/man/",
                     "/usr/exp/man/",
                     "/usr/openwin/man/",
 		    "/usr/dt/man/",

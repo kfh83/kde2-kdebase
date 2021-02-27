@@ -20,10 +20,10 @@ KeyRules::KeyRules(QString rule, QString path)
       loadRules(QString("%1/%2-%3.lst").arg(path).arg(rule).arg(KGlobal::locale()->language()));
     }
   
-  loadRules(QString("/usr/X11R6/lib/X11/xkb/rules/%1.lst").arg(rule));
-  loadRules(QString("/usr/X11R6/lib/X11/xkb/rules/%1-%2.lst").arg(rule).arg(KGlobal::locale()->language()));
+  loadRules(QString("/usr/share/X11/xkb/rules/%1.lst").arg(rule));
+  loadRules(QString("/usr/share/X11/xkb/rules/%1-%2.lst").arg(rule).arg(KGlobal::locale()->language()));
 
-  loadEncodings(QString("/usr/X11R6/lib/X11/locale/locale.alias"));
+  loadEncodings(QString("/usr/share/X11/locale/locale.alias"));
 }
 
 
@@ -170,7 +170,7 @@ QStringList KeyRules::rules(QString path)
   QStringList result;
 
   if (path.isEmpty())
-    path = "/usr/X11R6/lib/X11/xkb/rules";
+    path = "/usr/share/X11/xkb/rules";
   
   QDir dir(path);
   dir.setFilter(QDir::Files);
