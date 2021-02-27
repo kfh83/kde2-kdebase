@@ -151,7 +151,7 @@ QString KLocaleApplication::quickHelp() const
           "will automatically choose \"German\" as language if you choose \n"
           "\"Germany\" from the list. It will also change the time format \n"
           "to use 24 hours and and use comma as decimal separator.</p>\n"
-          "<p><b>Note:</b> The default charset is ISO 8859-1. That \n"
+          "<p><b>Note:</b> The default charset is UTF-8. That \n"
           "charset is used when choosing fonts. You will have to change \n"
           "it if you are using a non-Western European language.\n");
 }

@@ -103,7 +103,7 @@ QFont KDMConfig::Str2Font (QString aValue)
         aRetFont.setCharSet( chId );
     else if (kapp) {
         if (sl[3] == QString::fromLatin1("default"))
-	    chStr = KGlobal::locale() ? KGlobal::locale()->charset() : "iso-8859-1";
+	    chStr = KGlobal::locale() ? KGlobal::locale()->charset() : "UTF-8";
 	else
 	    chStr = sl[3];
         KGlobal::charsets()->setQFont(aRetFont, chStr);

@@ -218,7 +218,7 @@ void KLocaleConfig::load()
   locale->setCountry(country);
 
   QString charset = config->readEntry(QString::fromLatin1("Charset"),
-                      QString::fromLatin1("iso8859-1"));
+                      QString::fromLatin1("UTF-8"));
   emit chsetChanged();
 
   KSimpleConfig ent(locate("locale",
@@ -283,7 +283,7 @@ void KLocaleConfig::defaults()
 
   comboCountry->setCurrentItem(C);
   comboLang->setCurrentItem(C);
-  comboChset->setCurrentItem(QString::fromLatin1("iso-8859-1"));
+  comboChset->setCurrentItem(QString::fromLatin1("UTF-8"));
 
   emit resample();
   emit countryChanged();
@@ -377,7 +377,7 @@ void KLocaleConfig::reTranslate()
 
   str = locale->translate
     ( "Here you can choose the charset KDE uses to display "
-      "text. ISO 8859-1 is the default and should work for you if you use a "
+      "text. UTF-8 is the default and should work for you if you use a "
       "Western European language. If not, you may have to choose a different "
       "charset." );
   QWhatsThis::add( labChset, str );

@@ -175,11 +175,11 @@ QString KURISearchFilterEngine::formatResult( const QString& query,
 	    // transcode the user's "url".
 	    QString cseta = cset1;
 	    if (cseta.isEmpty()) {
-		cseta = "iso-8859-1";
+		cseta = "UTF-8";
 	    }
 	    QTextCodec *csetacodec = QTextCodec::codecForName(cseta.latin1());
 	    if (!csetacodec) {
-		cseta = "iso-8859-1";
+		cseta = "UTF-8";
 		csetacodec = QTextCodec::codecForName(cseta.latin1());
 	    }
 
@@ -192,7 +192,7 @@ QString KURISearchFilterEngine::formatResult( const QString& query,
 	    if ((pct = newurl.find("\\3")) >= 0) {
 		QString csetb = cset2;
 		if (csetb.isEmpty()) {
-		    csetb = "iso-8859-1";
+		    csetb = "UTF-8";
 		}
 		newurl = newurl.replace(pct, 2, csetb);
 	    }
