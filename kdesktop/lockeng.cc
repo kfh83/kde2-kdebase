@@ -856,8 +856,9 @@ void SaverEngine::passwordChecked(KProcess *proc)
 	       0: everything fine
 		   1: authentification failed
 		   2: passwd access failed [permissions/misconfig]
+		  10: something bad has happened (not documented)
 	    */
-        if (mPassProc.normalExit() && (mPassProc.exitStatus() != 1))
+        if (mPassProc.normalExit() && (mPassProc.exitStatus() != 1) && (mPassProc.exitStatus() != 10))
         {
             stopSaver();
 	    if ( mPassProc.exitStatus() == 2 )
