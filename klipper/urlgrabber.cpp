@@ -168,7 +168,7 @@ void URLGrabber::actionMenu( bool wm_class_check )
                             URL_EDIT_ITEM );
         myMenu->insertItem( i18n("&Cancel"), DO_NOTHING_ITEM );
 
-        if ( myPopupKillTimer > 0 )
+        if ( myPopupKillTimer > (void*)0 )
             myPopupKillTimer->start( 1000 * myPopupKillTimeout, true );
 
         emit sigPopup( myMenu );

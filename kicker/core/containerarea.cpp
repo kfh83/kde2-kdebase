@@ -1802,14 +1802,14 @@ int ContainerArea::relativeContainerPos(BaseContainer* b) const
 	if (orientation() == Horizontal) {
 	    if (a == b)  {
 		int p = b->x() - pos;
-		if (b < 0) return 0;
+		if (b < (void*)0) return 0;
 		return p;
 	    } else
 		pos = a->x() + a->widthForHeight(height());
 	} else  {
 	    if (a == b) {
 		int p = b->y() - pos;
-		if (b < 0) return 0;
+		if (b < (void*)0) return 0;
 		return p;
 	    }
 	    else
