@@ -340,7 +340,7 @@ createServerSocket()
 	sin.sin_addr.s_addr = htonl(INADDR_ANY);
 	sin.sin_port = htons(SocketPort);
 
-	if (bind(newSocket, (struct sockaddr_in*) &sin, sizeof(sin)) < 0)
+	if (bind(newSocket, (struct sockaddr*) &sin, sizeof(sin)) < 0)
 	{
 		log_error("Cannot bind to port %d", SocketPort);
 		return -1;
@@ -432,7 +432,7 @@ handleSocketTraffic(int socket, const fd_set* fds)
 			socklen_t addr_len;
 
 			/* a new connection */
-			if ((clientSocket = accept(socket, &addr, &addr_len)) < 0)
+			if ((clientSocket = accept(socket, (struct sockaddr*)&addr, &addr_len)) < 0)
 			{
 				log_error("accept()");
 				exit(1);
